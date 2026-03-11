@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SIMULADOR HMI</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="scada-container">
+
+<div class="top-bar">
+
+<div class="title">
+SIMULADOR HMI - 4 MODOS
+</div>
+
+<div class="logo-central">
+<strong><em>TecnoAmika.org</em></strong>
+</div>
+
+<div class="led-panel">
+
+<div class="led-box">
+<div id="ledMarcha" class="led led-green"></div>
+<span>MARCHA</span>
+</div>
+
+<div class="led-box">
+<div id="ledParo" class="led led-red active"></div>
+<span>PARO</span>
+</div>
+
+</div>
+</div>
+
+
+<div class="video-container">
+
+<video
+id="video"
+class="video-layer"
+preload="auto"
+playsinline
+muted
+loop
+></video>
+
+<div class="overlay">
+
+<div id="estadoTexto" class="status paro">
+PARADA
+</div>
+
+<div class="status">
+MODO: <span id="modoTexto">1</span>
+</div>
+
+<div id="modoFuncionTexto" class="status">
+CORONA FIJA
+</div>
+
+<div id="rpmTexto" class="status">
+RPM: 0
+</div>
+
+<div id="explosionInfo" class="status hidden">
+EXPLOSIÓN: 0%
+</div>
+
+</div>
+</div>
+
+
+<div class="control-panel">
+
+<div class="modes">
+
+<button onclick="seleccionarModo(1)">1</button>
+<button onclick="seleccionarModo(2)">2</button>
+<button onclick="seleccionarModo(3)">3</button>
+<button onclick="seleccionarModo(4)">4</button>
+
+</div>
+
+
+<div class="actions">
+
+<button id="btnMarcha" class="btn marcha">
+MARCHA
+</button>
+
+<button id="btnParo" class="btn paro">
+PARO
+</button>
+
+<input
+id="velocidadControl"
+type="range"
+min="0"
+max="1500"
+value="0"
+>
+
+<div id="explosionControl" style="display:none">
+
+<span>ENSAMBLADO</span>
+
+<input
+id="explosionSlider"
+type="range"
+min="0"
+max="100"
+value="0"
+>
+
+<span>EXPLOSIONADO</span>
+
+</div>
+
+</div>
+</div>
+
+
+<div class="footer-licencia">
+Simulador HMI Industrial Transmisión Planetaria © FADG
+</div>
+
+</div>
+
+<script src="js/hmi.js"></script>
+
+</body>
+</html>
